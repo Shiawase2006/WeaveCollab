@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeaveCollab – Co-create. Collaborate. Create Better.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #E8751A;
+    --saffron-light: #FDF0E6;
+    --saffron-dark: #B85A10;
+    --indigo: #1A3A6E;
+    --indigo-light: #E8EEFB;
+    --indigo-mid: #2C5AA0;
+    --jade: #0F6E56;
+    --jade-light: #E1F5EE;
+    --earth: #5C3A1E;
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --text-dark: #1C1209;
+    --text-mid: #4A3728;
+    --text-muted: #8A7060;
+    --border: rgba(92,58,30,0.12);
+    --border-strong: rgba(92,58,30,0.25);
+    --shadow-soft: 0 2px 20px rgba(92,58,30,0.08);
+    --shadow-card: 0 4px 32px rgba(92,58,30,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(250,247,242,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--indigo);
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--saffron), var(--indigo));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-mark svg { width: 20px; height: 20px; }
+  .nav-links {
+    display: flex; align-items: center; gap: 0.25rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-mid); text-decoration: none;
+    font-size: 0.875rem; font-weight: 500;
+    padding: 0.5rem 0.875rem; border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { background: var(--saffron-light); color: var(--saffron-dark); }
+  .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+  .lang-toggle {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--indigo-light); border-radius: 20px;
+    padding: 4px 12px; cursor: pointer; border: none;
+    font-size: 0.8rem; font-weight: 500; color: var(--indigo-mid);
+  }
+  .btn-primary {
+    background: var(--saffron); color: white;
+    border: none; border-radius: 8px;
+    padding: 0.5rem 1.25rem; font-size: 0.875rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-primary:hover { background: var(--saffron-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--indigo);
+    border: 1.5px solid var(--indigo); border-radius: 8px;
+    padding: 0.5rem 1.25rem; font-size: 0.875rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-secondary:hover { background: var(--indigo-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--warm-white);
+    display: flex; align-items: center;
+    padding: 100px 2rem 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .hero-pattern {
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: 
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(232,117,26,0.04) 40px, rgba(232,117,26,0.04) 41px),
+      repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(26,58,110,0.03) 40px, rgba(26,58,110,0.03) 41px);
+  }
+  .hero-circle {
+    position: absolute;
+    border-radius: 50%;
+  }
+  .hero-content { max-width: 1200px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--saffron-light); color: var(--saffron-dark);
+    border: 1px solid rgba(232,117,26,0.3); border-radius: 20px;
+    padding: 6px 14px; font-size: 0.8rem; font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--text-dark); margin-bottom: 1.25rem;
+  }
+  .hero h1 span { color: var(--saffron); }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--text-mid);
+    margin-bottom: 0.5rem; max-width: 480px;
+  }
+  .hero-tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--indigo);
+    margin-bottom: 2rem; font-style: italic;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+  .hero-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--saffron);
+  }
+  .hero-stat .label { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* WORKFLOW VIZ */
+  .workflow-vis {
+    background: var(--warm-white);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+    position: relative;
+  }
+  .wf-title {
+    font-size: 0.75rem; font-weight: 600; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.25rem;
+  }
+  .wf-nodes {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .wf-node {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--cream);
+    position: relative;
+  }
+  .wf-node.active { border-color: var(--saffron); background: var(--saffron-light); }
+  .wf-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .wf-node-info { flex: 1; }
+  .wf-node-name { font-size: 0.8rem; font-weight: 600; color: var(--text-dark); }
+  .wf-node-role { font-size: 0.7rem; color: var(--text-muted); }
+  .wf-connector {
+    display: flex; align-items: center; padding: 2px 14px;
+    gap: 8px;
+  }
+  .wf-line {
+    flex: 1; height: 1px; background: var(--border-strong);
+    background: repeating-linear-gradient(90deg, var(--saffron) 0, var(--saffron) 4px, transparent 4px, transparent 10px);
+  }
+  .wf-payment-badge {
+    font-size: 0.65rem; font-weight: 600; color: var(--jade);
+    background: var(--jade-light); border-radius: 12px;
+    padding: 3px 8px; white-space: nowrap;
+  }
+  .escrow-bar {
+    margin-top: 1.5rem; padding: 12px 14px;
+    background: var(--indigo-light); border-radius: 10px;
+    border: 1px solid rgba(44,90,160,0.2);
+  }
+  .escrow-label { font-size: 0.72rem; font-weight: 600; color: var(--indigo); margin-bottom: 8px; }
+  .escrow-track { height: 6px; background: rgba(26,58,110,0.15); border-radius: 10px; overflow: hidden; position: relative; }
+  .escrow-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--saffron), var(--indigo-mid)); transition: width 1s ease; }
+  .escrow-splits { display: flex; justify-content: space-between; margin-top: 6px; }
+  .escrow-split { font-size: 0.68rem; color: var(--text-muted); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--saffron); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700;
+    color: var(--text-dark); margin-bottom: 1rem; line-height: 1.2;
+  }
+  .section-desc { font-size: 1rem; color: var(--text-mid); max-width: 600px; }
+
+  /* FEATURES GRID */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .feature-card {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.75rem;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: var(--saffron); }
+  .feature-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 1rem;
+  }
+  .feature-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-dark); }
+  .feature-card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+  .feature-tag {
+    display: inline-block; margin-top: 1rem;
+    font-size: 0.72rem; font-weight: 600;
+    padding: 3px 10px; border-radius: 12px;
+  }
+
+  /* DASHBOARDS */
+  .dashboards-section { background: var(--indigo); color: white; }
+  .dash-tabs {
+    display: flex; gap: 8px; margin-bottom: 2.5rem; flex-wrap: wrap;
+  }
+  .dash-tab {
+    padding: 8px 18px; border-radius: 20px;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    background: transparent; color: rgba(255,255,255,0.7);
+    font-size: 0.875rem; font-weight: 500; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .dash-tab.active {
+    background: var(--saffron); border-color: var(--saffron);
+    color: white; font-weight: 600;
+  }
+  .dash-tab:hover:not(.active) { border-color: rgba(255,255,255,0.5); color: white; }
+  .dashboard-preview {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px; padding: 2rem; display: none;
+  }
+  .dashboard-preview.active { display: block; }
+  .dash-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+  .dash-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: white; }
+  .dash-subtitle { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+  .dash-badge {
+    padding: 4px 12px; border-radius: 12px;
+    font-size: 0.72rem; font-weight: 600;
+    background: rgba(232,117,26,0.2); color: #FFBB80;
+    border: 1px solid rgba(232,117,26,0.4);
+  }
+  .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+  .dash-stat {
+    background: rgba(255,255,255,0.07); border-radius: 12px;
+    padding: 12px 14px; border: 1px solid rgba(255,255,255,0.1);
+  }
+  .dash-stat-val { font-size: 1.4rem; font-weight: 700; color: white; }
+  .dash-stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+  .dash-progress-list { display: flex; flex-direction: column; gap: 10px; }
+  .dash-prog-item {
+    background: rgba(255,255,255,0.05); border-radius: 10px;
+    padding: 12px 14px; border: 1px solid rgba(255,255,255,0.08);
+  }
+  .dash-prog-top { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .dash-prog-name { font-size: 0.83rem; font-weight: 500; color: white; }
+  .dash-prog-pct { font-size: 0.78rem; color: rgba(255,255,255,0.5); }
+  .dash-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+  .dash-bar-fill { height: 100%; border-radius: 10px; }
+
+  /* TRACKER */
+  .tracker-section { background: var(--cream); }
+  .tracker-stages {
+    display: grid; grid-template-columns: repeat(6,1fr); gap: 0;
+    margin-top: 3rem; position: relative;
+  }
+  .tracker-stages::before {
+    content: ''; position: absolute;
+    top: 28px; left: 28px; right: 28px; height: 2px;
+    background: repeating-linear-gradient(90deg, var(--saffron) 0, var(--saffron) 6px, transparent 6px, transparent 16px);
+    z-index: 0;
+  }
+  .tracker-stage {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 12px; position: relative; z-index: 1;
+  }
+  .stage-dot {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--border-strong);
+  }
+  .stage-dot.done { background: var(--saffron); box-shadow: 0 0 0 2px var(--saffron); }
+  .stage-dot.active { background: var(--indigo); box-shadow: 0 0 0 2px var(--indigo); animation: pulse 2s infinite; }
+  .stage-dot.pending { background: var(--cream); }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 2px var(--indigo); }
+    50% { box-shadow: 0 0 0 6px rgba(26,58,110,0.2); }
+  }
+  .stage-label { font-size: 0.75rem; font-weight: 600; text-align: center; color: var(--text-mid); }
+  .stage-status { font-size: 0.68rem; color: var(--text-muted); text-align: center; }
+
+  /* MATCHING ENGINE */
+  .matching-section { background: var(--warm-white); }
+  .match-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .match-card {
+    background: var(--cream); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 1.25rem; position: relative;
+  }
+  .match-card.top { border-color: var(--saffron); }
+  .match-tag {
+    position: absolute; top: -10px; left: 16px;
+    font-size: 0.68rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 10px;
+  }
+  .match-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; margin-bottom: 10px;
+  }
+  .match-name { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); }
+  .match-loc { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px; }
+  .match-skills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+  .skill-chip {
+    font-size: 0.68rem; font-weight: 500; padding: 2px 8px;
+    border-radius: 8px; background: var(--indigo-light); color: var(--indigo-mid);
+  }
+  .match-score {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.78rem; font-weight: 600;
+  }
+  .score-bar { flex: 1; height: 4px; background: var(--border); border-radius: 10px; overflow: hidden; }
+  .score-fill { height: 100%; background: var(--saffron); border-radius: 10px; }
+
+  /* PAYMENT */
+  .payment-section { background: var(--cream); }
+  .payment-flow {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.5rem;
+    align-items: center; margin-top: 3rem;
+  }
+  .payment-box {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem;
+  }
+  .payment-box h4 { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .payment-arrow { font-size: 2rem; color: var(--saffron); text-align: center; }
+  .escrow-center {
+    background: var(--indigo); border-radius: 20px;
+    padding: 2rem; color: white; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .escrow-center::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(135deg, transparent, transparent 20px, rgba(255,255,255,0.03) 20px, rgba(255,255,255,0.03) 21px);
+  }
+  .escrow-center h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.5rem; position: relative; }
+  .escrow-amount { font-size: 2.2rem; font-weight: 700; color: var(--saffron); position: relative; }
+  .release-timeline { display: flex; flex-direction: column; gap: 8px; margin-top: 1rem; position: relative; }
+  .release-item {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.08); border-radius: 8px;
+    padding: 8px 12px;
+  }
+  .release-label { font-size: 0.75rem; color: rgba(255,255,255,0.7); }
+  .release-pct { font-size: 0.85rem; font-weight: 700; color: #FFBB80; }
+
+  /* MATERIAL LIBRARY */
+  .material-section { background: var(--warm-white); }
+  .material-search {
+    display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;
+  }
+  .search-input {
+    flex: 1; min-width: 200px; padding: 10px 16px;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    background: var(--cream); font-size: 0.9rem; color: var(--text-dark);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .search-input:focus { outline: none; border-color: var(--saffron); }
+  .filter-chip {
+    padding: 8px 16px; border-radius: 20px; border: 1.5px solid var(--border);
+    background: transparent; font-size: 0.82rem; font-weight: 500;
+    color: var(--text-mid); cursor: pointer; transition: all 0.2s;
+  }
+  .filter-chip.active { background: var(--saffron); border-color: var(--saffron); color: white; }
+  .materials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .material-card {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; transition: all 0.25s;
+  }
+  .material-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .material-swatch {
+    height: 90px; display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; position: relative;
+  }
+  .material-info { padding: 12px; }
+  .material-name { font-size: 0.88rem; font-weight: 600; color: var(--text-dark); }
+  .material-origin { font-size: 0.73rem; color: var(--text-muted); }
+  .material-price { font-size: 0.82rem; font-weight: 600; color: var(--jade); margin-top: 4px; }
+
+  /* GOVERNANCE */
+  .governance-section { background: var(--earth); color: white; }
+  .gov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .gov-card {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px; padding: 1.5rem;
+  }
+  .gov-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .gov-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; color: white; }
+  .gov-card p { font-size: 0.83rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+  .gov-badge {
+    margin-top: 1rem; display: inline-block;
+    font-size: 0.7rem; font-weight: 700; padding: 3px 10px;
+    border-radius: 10px; background: rgba(232,117,26,0.3);
+    color: #FFBB80; border: 1px solid rgba(232,117,26,0.5);
+  }
+
+  /* DISPUTE PORTAL */
+  .dispute-section { background: var(--cream); }
+  .dispute-steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0;
+    margin-top: 3rem; position: relative;
+  }
+  .dispute-step { padding: 1.5rem; position: relative; }
+  .dispute-step::after {
+    content: '→';
+    position: absolute; right: -12px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem; color: var(--saffron);
+  }
+  .dispute-step:last-child::after { display: none; }
+  .step-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--saffron); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem; margin-bottom: 0.75rem;
+  }
+  .dispute-step h4 { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.4rem; }
+  .dispute-step p { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* ARTISAN COUNCIL */
+  .council-section { background: var(--warm-white); }
+  .council-card {
+    background: linear-gradient(135deg, var(--saffron-light), var(--indigo-light));
+    border: 1px solid rgba(232,117,26,0.25); border-radius: 20px;
+    padding: 2.5rem; margin-top: 2.5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+  }
+  .council-members { display: flex; flex-direction: column; gap: 1rem; }
+  .council-member {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--warm-white); border-radius: 12px; padding: 12px 16px;
+    border: 1px solid var(--border);
+  }
+  .member-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .member-name { font-size: 0.88rem; font-weight: 600; color: var(--text-dark); }
+  .member-role { font-size: 0.73rem; color: var(--text-muted); }
+
+  /* AUDIT TRAIL */
+  .audit-section { background: var(--cream); }
+  .audit-log {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; margin-top: 2rem;
+  }
+  .audit-header {
+    background: var(--indigo); padding: 14px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .audit-header span { font-size: 0.82rem; font-weight: 600; color: rgba(255,255,255,0.7); }
+  .audit-live {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.72rem; color: #80FF80;
+  }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #80FF80; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .audit-entries { max-height: 320px; overflow-y: auto; }
+  .audit-entry {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 20px; border-bottom: 1px solid var(--border);
+  }
+  .audit-entry:last-child { border-bottom: none; }
+  .audit-time { font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; font-family: monospace; }
+  .audit-icon { font-size: 14px; margin-top: 2px; }
+  .audit-text { flex: 1; }
+  .audit-action { font-size: 0.82rem; font-weight: 500; color: var(--text-dark); }
+  .audit-detail { font-size: 0.72rem; color: var(--text-muted); }
+  .audit-hash { font-size: 0.68rem; color: var(--indigo-mid); font-family: monospace; }
+
+  /* FOOTER */
+  footer {
+    background: var(--text-dark); color: rgba(255,255,255,0.6);
+    padding: 3rem 2rem 2rem;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr repeat(3,1fr); gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-brand .nav-logo { color: white; margin-bottom: 1rem; }
+  .footer-desc { font-size: 0.83rem; line-height: 1.7; margin-bottom: 1.25rem; }
+  .footer-compliance { display: flex; flex-wrap: wrap; gap: 8px; }
+  .comp-badge {
+    font-size: 0.7rem; font-weight: 600; padding: 4px 10px;
+    border-radius: 8px; background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.8); border: 1px solid rgba(255,255,255,0.15);
+  }
+  .footer-col h4 { font-size: 0.82rem; font-weight: 700; color: white; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-col a { font-size: 0.83rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--saffron); }
+  .footer-bottom {
+    padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem;
+  }
+
+  /* VOICE NOTIFICATION DEMO */
+  .voice-demo {
+    background: var(--jade-light); border: 1.5px solid rgba(15,110,86,0.25);
+    border-radius: 14px; padding: 1.25rem; margin-top: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .voice-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--jade); display: flex; align-items: center;
+    justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+  .voice-text { flex: 1; }
+  .voice-title { font-size: 0.85rem; font-weight: 600; color: var(--jade); }
+  .voice-msg { font-size: 0.8rem; color: var(--text-mid); }
+  .voice-msg .hindi { font-family: 'Noto Sans Devanagari', sans-serif; }
+  .voice-play {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--jade); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 14px; transition: all 0.2s;
+  }
+  .voice-play:hover { transform: scale(1.1); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: rgba(28,18,9,0.6); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--warm-white); border-radius: 20px;
+    padding: 2rem; max-width: 500px; width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3); position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; font-size: 1.2rem;
+    cursor: pointer; color: var(--text-muted); padding: 4px;
+  }
+  .modal h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1.25rem; color: var(--text-dark); }
+  .form-row { margin-bottom: 1rem; }
+  .form-row label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-mid); margin-bottom: 4px; }
+  .form-row input, .form-row select {
+    width: 100%; padding: 10px 14px;
+    border: 1.5px solid var(--border); border-radius: 8px;
+    background: var(--cream); font-size: 0.9rem; color: var(--text-dark);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .form-row input:focus, .form-row select:focus { outline: none; border-color: var(--saffron); }
+  .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .user-type-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .user-type-btn {
+    padding: 10px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--cream); cursor: pointer; text-align: center; transition: all 0.2s;
+  }
+  .user-type-btn.selected { border-color: var(--saffron); background: var(--saffron-light); }
+  .user-type-btn .icon { font-size: 1.25rem; display: block; margin-bottom: 4px; }
+  .user-type-btn .label { font-size: 0.72rem; font-weight: 600; color: var(--text-mid); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero-content { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .tracker-stages { grid-template-columns: repeat(3,1fr); }
+    .tracker-stages::before { display: none; }
+    .payment-flow { grid-template-columns: 1fr; }
+    .council-card { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+  }
+
+  /* SCROLL ANIMATIONS */
+  .reveal { opacity: 0; transform: translateY(24px); transition: all 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* PROJECT HUB */
+  .hub-section { background: var(--warm-white); }
+  .project-kanban {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem; margin-top: 2rem;
+  }
+  .kanban-col { background: var(--cream); border-radius: 14px; padding: 1rem; }
+  .kanban-col-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .kanban-col-title { font-size: 0.8rem; font-weight: 700; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.06em; }
+  .kanban-count {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--saffron); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.68rem; font-weight: 700;
+  }
+  .kanban-card {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
+    transition: all 0.2s; cursor: grab;
+  }
+  .kanban-card:hover { border-color: var(--saffron); transform: translateY(-1px); }
+  .kanban-card-title { font-size: 0.82rem; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+  .kanban-card-meta { font-size: 0.7rem; color: var(--text-muted); }
+  .kanban-card-tags { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+  .k-tag { font-size: 0.65rem; font-weight: 600; padding: 2px 7px; border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 10C2 10 5 4 10 4C15 4 18 10 18 10C18 10 15 16 10 16C5 16 2 10 2 10Z" stroke="white" stroke-width="1.5"/>
+        <circle cx="10" cy="10" r="2.5" fill="white"/>
+        <path d="M4 6L16 14M4 14L16 6" stroke="white" stroke-width="0.8" opacity="0.5"/>
+      </svg>
+    </div>
+    WeaveCollab
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#project-hub">Project Hub</a></li>
+    <li><a href="#material-library">Materials</a></li>
+    <li><a href="#payments">Payments</a></li>
+    <li><a href="#governance">Governance</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="lang-toggle" onclick="toggleLang()">
+      <span id="lang-indicator">🇮🇳</span>
+      <span id="lang-text">हिंदी</span>
+    </button>
+    <a href="#" class="btn-secondary" onclick="openModal('login')">Sign In</a>
+    <a href="#" class="btn-primary" onclick="openModal('signup')">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-pattern"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        🏭 India's Textile Value Chain Platform
+      </div>
+      <h1>
+        Where <span>Artisans</span> Meet<br>
+        Brands. Fairly.
+      </h1>
+      <p class="hero-sub">
+        A structured digital workspace for India's textile ecosystem — from raw yarn to finished garment. Eliminate middlemen, ensure transparent payments, and co-create with verified craftspeople.
+      </p>
+      <p class="hero-tagline">"Co-create. Collaborate. Create Better."</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="openModal('signup')" style="font-size:1rem; padding: 0.75rem 1.75rem;">
+          Start a Project →
+        </button>
+        <button class="btn-secondary" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})" style="font-size:1rem; padding: 0.75rem 1.75rem;">
+          See How It Works
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">₹0</div>
+          <div class="label">Middlemen fees — ever</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">6</div>
+          <div class="label">Stage production tracker</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">100%</div>
+          <div class="label">Escrow-backed payments</div>
+        </div>
+      </div>
+    </div>
+    <div class="workflow-vis reveal">
+      <div class="wf-title">Live Project Flow — Banarasi Silk Collection</div>
+      <div class="wf-nodes">
+        <div class="wf-node active">
+          <div class="wf-icon" style="background:#FDF0E6;">🎨</div>
+          <div class="wf-node-info">
+            <div class="wf-node-name">Priya Sharma — Designer</div>
+            <div class="wf-node-role">Brief uploaded · 12 tasks assigned</div>
+          </div>
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--saffron);"></div>
+        </div>
+        <div class="wf-connector">
+          <div class="wf-line"></div>
+          <div class="wf-payment-badge">₹42,000 locked in escrow</div>
+          <div class="wf-line"></div>
+        </div>
+        <div class="wf-node">
+          <div class="wf-icon" style="background:#E1F5EE;">🧵</div>
+          <div class="wf-node-info">
+            <div class="wf-node-name">Ramesh Weaver — Varanasi</div>
+            <div class="wf-node-role">Stage 3/6 · Weaving in progress</div>
+          </div>
+        </div>
+        <div class="wf-connector">
+          <div class="wf-line"></div>
+          <div class="wf-payment-badge">30% pending quality gate</div>
+          <div class="wf-line"></div>
+        </div>
+        <div class="wf-node">
+          <div class="wf-icon" style="background:#E8EEFB;">✅</div>
+          <div class="wf-node-info">
+            <div class="wf-node-name">Quality Partner — Surat</div>
+            <div class="wf-node-role">Awaiting stage-gate review</div>
+          </div>
+        </div>
+        <div class="wf-connector">
+          <div class="wf-line"></div>
+          <div class="wf-payment-badge">50% on final handover</div>
+          <div class="wf-line"></div>
+        </div>
+        <div class="wf-node">
+          <div class="wf-icon" style="background:#FAF7F2;">🏷️</div>
+          <div class="wf-node-info">
+            <div class="wf-node-name">FabricHaus Brand — Mumbai</div>
+            <div class="wf-node-role">Awaiting delivery milestone</div>
+          </div>
+        </div>
+      </div>
+      <div class="escrow-bar">
+        <div class="escrow-label">🔒 Razorpay Escrow — ₹42,000 locked</div>
+        <div class="escrow-track">
+          <div class="escrow-fill" style="width:20%;" id="escrow-fill-hero"></div>
+        </div>
+        <div class="escrow-splits">
+          <div class="escrow-split">20% Fabric ✓</div>
+          <div class="escrow-split">30% Quality</div>
+          <div class="escrow-split">50% Final</div>
+        </div>
+      </div>
+      <div class="voice-demo">
+        <div class="voice-icon">🔊</div>
+        <div class="voice-text">
+          <div class="voice-title">Voice Payment Notification</div>
+          <div class="voice-msg"><span class="hindi">₹8,400 आपके खाते में जमा हो गया।</span> ₹8,400 credited.</div>
+        </div>
+        <button class="voice-play" onclick="playVoice()">▶</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" style="background:var(--warm-white);">
+  <div class="section-inner">
+    <div class="section-label">Connected & Transparent</div>
+    <h2 class="section-title">One ecosystem.<br>Every stakeholder.</h2>
+    <p class="section-desc">WeaveCollab connects every node in India's textile value chain — digitally, transparently, and fairly. No WhatsApp chaos. No delayed payments.</p>
+    <div class="features-grid reveal" style="margin-top:3rem;">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#FDF0E6;">🎨</div>
+        <h3>Designer</h3>
+        <p>Upload design briefs, set budgets, assign milestones, and track production in real time — from your dashboard.</p>
+        <span class="feature-tag" style="background:#FDF0E6;color:#B85A10;">Project Creator</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#E1F5EE;">🧵</div>
+        <h3>Artisan & Weaver</h3>
+        <p>Receive tasks via simple icon-based UI. Track your payment status, material needs, and project progress with voice notifications.</p>
+        <span class="feature-tag" style="background:#E1F5EE;color:#0F6E56;">Craft Partner</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#E8EEFB;">🏭</div>
+        <h3>Textile Producer</h3>
+        <p>Manage raw material inventory, receive orders matched to your capacity, and get paid on verified milestone completion.</p>
+        <span class="feature-tag" style="background:#E8EEFB;color:#1A3A6E;">Supply Partner</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#FAF7F2; border:1px solid var(--border);">✂️</div>
+        <h3>Tailor</h3>
+        <p>Get matched to finishing projects based on your specialization — embroidery, stitching, or embellishment — with verified work orders.</p>
+        <span class="feature-tag" style="background:var(--cream);color:var(--text-mid);">Finishing Partner</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#EAF3DE;">✅</div>
+        <h3>Quality Partner</h3>
+        <p>Use digital checklists for stage-gate approvals. Your sign-off releases the next payment tranche to all stakeholders.</p>
+        <span class="feature-tag" style="background:#EAF3DE;color:#3B6D11;">Gate Keeper</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#FAEEDA;">🏷️</div>
+        <h3>Brand</h3>
+        <p>Commission collections directly from verified artisans. Get full audit trails, GI-tagged sourcing, and ethical supply chain documentation.</p>
+        <span class="feature-tag" style="background:#FAEEDA;color:#854F0B;">Demand Partner</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARDS -->
+<section class="dashboards-section" id="dashboards">
+  <div class="section-inner">
+    <div class="section-label" style="color:rgba(255,255,255,0.5);">Role-Based Workspaces</div>
+    <h2 class="section-title" style="color:white;">Your dashboard.<br>Built for your role.</h2>
+    <div class="dash-tabs" style="margin-top:2rem;">
+      <button class="dash-tab active" onclick="switchDash('designer', this)">🎨 Designer</button>
+      <button class="dash-tab" onclick="switchDash('artisan', this)">🧵 Artisan</button>
+      <button class="dash-tab" onclick="switchDash('quality', this)">✅ Quality Partner</button>
+      <button class="dash-tab" onclick="switchDash('brand', this)">🏷️ Brand</button>
+    </div>
+
+    <!-- DESIGNER DASH -->
+    <div class="dashboard-preview active reveal" id="dash-designer">
+      <div class="dash-header">
+        <div>
+          <div class="dash-title">Designer Dashboard</div>
+          <div class="dash-subtitle">Priya Sharma · 3 Active Projects</div>
+        </div>
+        <div class="dash-badge">₹1,26,000 in escrow</div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-stat"><div class="dash-stat-val">3</div><div class="dash-stat-label">Active Projects</div></div>
+        <div class="dash-stat"><div class="dash-stat-val">12</div><div class="dash-stat-label">Artisans Working</div></div>
+        <div class="dash-stat"><div class="dash-stat-val">₹42K</div><div class="dash-stat-label">Released This Month</div></div>
+        <div class="dash-stat"><div class="dash-stat-val">94%</div><div class="dash-stat-label">On-Time Rate</div></div>
+      </div>
+      <div class="dash-progress-list">
+        <div class="dash-prog-item">
+          <div class="dash-prog-top">
+            <span class="dash-prog-name">Banarasi Silk SS25</span>
+            <span class="dash-prog-pct">Stage 3/6 · Weaving</span>
+          </div>
+          <div class="dash-bar"><div class="dash-bar-fill" style="width:50%;background:#E8751A;"></div></div>
+        </div>
+        <div class="dash-prog-item">
+          <div class="dash-prog-top">
+            <span class="dash-prog-name">Block Print Kurta Set</span>
+            <span class="dash-prog-pct">Stage 5/6 · Quality Review</span>
+          </div>
+          <div class="dash-bar"><div class="dash-bar-fill" style="width:83%;background:#1D9E75;"></div></div>
+        </div>
+        <div class="dash-prog-item">
+          <div class="dash-prog-top">
+            <span class="dash-prog-name">Chikankari Evening Wear</span>
+            <span class="dash-prog-pct">Stage 1/6 · Materials</span>
+          </div>
+          <div class="dash-bar"><div class="dash-bar-fill" style="width:17%;background:#2C5AA0;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARTISAN DASH -->
+    <div class="dashboard-preview" id="dash-artisan">
+      <div class="dash-header">
+        <div>
+          <div class="dash-title">Artisan Dashboard</div>
+          <div class="dash-subtitle">Ramesh Kumar · Weaver · Varanasi</div>
+        </div>
+        <div class="dash-badge">₹8,400 pending</div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-stat"><div class="dash-stat-val">2</div><div class="dash-stat-label">Active Tasks</div></div>
+        <div class="dash-stat"><div class="dash-stat-val">₹8.4K</div><div class="dash-stat-label">Escrow Pending</div></div>
+        <div class="dash-stat"><div class="dash-stat-val">4.8★</div><div class="dash-stat-label">Your Rating</div></div>
+        <div class="dash-stat"><div class="dash-stat-val">18</div><div class="dash-stat-label">Projects Done</div></div>
+      </div>
+      <div class="voice-demo" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);margin-bottom:1rem;">
+        <div class="voice-icon" style="background:rgba(255,255,255,0.15);">🔊</div>
+        <div class="voice-text">
+          <div class="voice-title" style="color:rgba(255,255,255,0.8);">Voice Notification (Hindi)</div>
+          <div class="voice-msg" style="color:rgba(255,255,255,0.5);"><span class="hindi">नई सामग्री अनुरोध: 50m बनारसी रेशम आवश्यक है।</span></div>
+        </div>
+        <button class="voice-play" style="background:var(--saffron);">▶</button>
+      </div>
+      <div class="dash-progress-list">
+        <div class="dash-prog-item">
+          <div class="dash-prog-top">
+            <span class="dash-prog-name">🧵 Weaving — Banarasi Silk SS25</span>
+            <span class="dash-prog-pct" style="color:#E8751A;">₹8,400 on completion</span>
+          </div>
+          <div class="dash-bar"><div class="dash-bar-fill" style="width:60%;background:#E8751A;"></div></div>
+        </div>
+        <div class="dash-prog-item">
+          <div class="dash-prog-top">
+            <span class="dash-prog-name">📦 Material Request — Silk Yarn</span>
+            <span class="dash-prog-pct" style="color:#1D9E75;">Delivered ✓</span>
+          </div>
+          <div class="dash-bar"><div class="dash-bar-fill" style="width:100%;background:#1D9E75;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUALITY DASH -->
+    <div class="dashboard-preview" id="dash-quality">
+      <div class="dash-header">
+        <div>
+          <div class="dash-title">Quality Partner Dashboard</div>
+          <div class="dash-subtitle">QualCheck Labs · Surat</div>
+        </div>
+        <div class="dash-badge">2 Pending Reviews</div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-stat"><div class="dash-stat-val">2</div><div class="dash-stat-label">Pending Approvals</div></div>
+        <div class="dash-stat"><div class="dash-stat-val">24</div><div class="dash-stat-label">Stages Cleared</div></div>
+        <div class="dash-stat"><div class="dash-stat-val">1</div><div class="dash-stat-label">Disputes Open</div></div>
+        <div class="dash-stat"><div class="dash-stat-val">100%</div><div class="dash-stat-label">Accuracy Rate</div></div>
+      </div>
+      <div class="dash-progress-list">
+        <div class="dash-prog-item" style="border-color:rgba(232,117,26,0.4);">
+          <div class="dash-prog-top">
+            <span class="dash-prog-name">✅ Stage Gate: Block Print Kurta</span>
+            <span class="dash-prog-pct" style="color:#E8751A;">Awaiting your sign-off</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+            <span style="font-size:0.7rem;padding:3px 10px;background:rgba(30,158,117,0.15);color:#1D9E75;border-radius:8px;font-weight:600;">Thread Count ✓</span>
+            <span style="font-size:0.7rem;padding:3px 10px;background:rgba(30,158,117,0.15);color:#1D9E75;border-radius:8px;font-weight:600;">Color Fastness ✓</span>
+            <span style="font-size:0.7rem;padding:3px 10px;background:rgba(232,117,26,0.15);color:#E8751A;border-radius:8px;font-weight:600;">Dimensional ⏳</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRAND DASH -->
+    <div class="dashboard-preview" id="dash-brand">
+      <div class="dash-header">
+        <div>
+          <div class="dash-title">Brand Dashboard</div>
+          <div class="dash-subtitle">FabricHaus · Mumbai</div>
+        </div>
+        <div class="dash-badge">3 Collections in Progress</div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-stat"><div class="dash-stat-val">3</div><div class="dash-stat-label">Active Collections</div></div>
+        <div class="dash-stat"><div class="dash-stat-val">₹3.2L</div><div class="dash-stat-label">Total Committed</div></div>
+        <div class="dash-stat"><div class="dash-stat-val">8</div><div class="dash-stat-label">Artisan Partners</div></div>
+        <div class="dash-stat"><div class="dash-stat-val">GI</div><div class="dash-stat-label">Tagged Sourcing</div></div>
+      </div>
+      <div class="dash-progress-list">
+        <div class="dash-prog-item">
+          <div class="dash-prog-top">
+            <span class="dash-prog-name">🏷️ Festive 2025 Collection</span>
+            <span class="dash-prog-pct">On Track · ETA Aug 15</span>
+          </div>
+          <div class="dash-bar"><div class="dash-bar-fill" style="width:45%;background:#2C5AA0;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT HUB -->
+<section class="hub-section" id="project-hub">
+  <div class="section-inner">
+    <div class="section-label">Project Workspace</div>
+    <h2 class="section-title">End WhatsApp chaos.<br>Start structured collaboration.</h2>
+    <p class="section-desc">A shared digital canvas with task assignment, file uploads, milestone tracking, and stakeholder messaging — all in one place.</p>
+    <div class="project-kanban reveal">
+      <div class="kanban-col">
+        <div class="kanban-col-header">
+          <span class="kanban-col-title">Brief</span>
+          <span class="kanban-count">2</span>
+        </div>
+        <div class="kanban-card">
+          <div class="kanban-card-title">🎨 Chanderi Saree — AW25</div>
+          <div class="kanban-card-meta">Priya Sharma · Due in 3 days</div>
+          <div class="kanban-card-tags">
+            <span class="k-tag" style="background:#E8EEFB;color:#1A3A6E;">Brief Uploaded</span>
+            <span class="k-tag" style="background:#FDF0E6;color:#B85A10;">₹85,000</span>
+          </div>
+        </div>
+        <div class="kanban-card">
+          <div class="kanban-card-title">✂️ Kantha Stitch Kurta</div>
+          <div class="kanban-card-meta">Mehta Designs · New</div>
+          <div class="kanban-card-tags">
+            <span class="k-tag" style="background:#FAEEDA;color:#854F0B;">Awaiting Escrow</span>
+          </div>
+        </div>
+      </div>
+      <div class="kanban-col">
+        <div class="kanban-col-header">
+          <span class="kanban-col-title">In Production</span>
+          <span class="kanban-count" style="background:var(--indigo);">3</span>
+        </div>
+        <div class="kanban-card" style="border-color:var(--saffron);">
+          <div class="kanban-card-title">🧵 Banarasi Silk SS25</div>
+          <div class="kanban-card-meta">Ramesh Kumar · Stage 3/6</div>
+          <div class="kanban-card-tags">
+            <span class="k-tag" style="background:#E1F5EE;color:#0F6E56;">Weaving ●</span>
+            <span class="k-tag" style="background:#FDF0E6;color:#B85A10;">₹42K locked</span>
+          </div>
+        </div>
+        <div class="kanban-card">
+          <div class="kanban-card-title">🌸 Block Print Cotton Set</div>
+          <div class="kanban-card-meta">Jaipur Collective · Stage 5/6</div>
+          <div class="kanban-card-tags">
+            <span class="k-tag" style="background:#EAF3DE;color:#3B6D11;">Quality Review</span>
+          </div>
+        </div>
+        <div class="kanban-card">
+          <div class="kanban-card-title">🪡 Chikankari Blouse</div>
+          <div class="kanban-card-meta">Lucknow Artisans · Stage 2/6</div>
+          <div class="kanban-card-tags">
+            <span class="k-tag" style="background:#E8EEFB;color:#1A3A6E;">Fabric Stage</span>
+          </div>
+        </div>
+      </div>
+      <div class="kanban-col">
+        <div class="kanban-col-header">
+          <span class="kanban-col-title">Quality Gate</span>
+          <span class="kanban-count" style="background:#0F6E56;">1</span>
+        </div>
+        <div class="kanban-card" style="border-color:#0F6E56;">
+          <div class="kanban-card-title">✅ Block Print Kurta</div>
+          <div class="kanban-card-meta">QualCheck Labs · Awaiting review</div>
+          <div class="kanban-card-tags">
+            <span class="k-tag" style="background:#E1F5EE;color:#0F6E56;">Stage Gate 5</span>
+            <span class="k-tag" style="background:#FAEEDA;color:#854F0B;">30% pending</span>
+          </div>
+        </div>
+      </div>
+      <div class="kanban-col">
+        <div class="kanban-col-header">
+          <span class="kanban-col-title">Delivered</span>
+          <span class="kanban-count" style="background:#5C3A1E;">5</span>
+        </div>
+        <div class="kanban-card" style="opacity:0.7;">
+          <div class="kanban-card-title">🎀 Festive Lehenga Set</div>
+          <div class="kanban-card-meta">Completed · Oct 2024</div>
+          <div class="kanban-card-tags">
+            <span class="k-tag" style="background:#E1F5EE;color:#0F6E56;">Paid in Full ✓</span>
+          </div>
+        </div>
+        <div class="kanban-card" style="opacity:0.7;">
+          <div class="kanban-card-title">🧣 Pashmina Shawls</div>
+          <div class="kanban-card-meta">Completed · Sep 2024</div>
+          <div class="kanban-card-tags">
+            <span class="k-tag" style="background:#E1F5EE;color:#0F6E56;">Paid in Full ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTION TRACKER -->
+<section class="tracker-section" id="tracker">
+  <div class="section-inner">
+    <div class="section-label">Real-Time Production Tracker</div>
+    <h2 class="section-title">6-stage visibility.<br>Every step of the way.</h2>
+    <p class="section-desc">Know exactly where your order is in production. Payments release automatically at verified milestones.</p>
+    <div class="tracker-stages reveal">
+      <div class="tracker-stage">
+        <div class="stage-dot done">🧶</div>
+        <div class="stage-label">Material</div>
+        <div class="stage-status">✓ Complete</div>
+      </div>
+      <div class="tracker-stage">
+        <div class="stage-dot done">🪢</div>
+        <div class="stage-label">Yarn Prep</div>
+        <div class="stage-status">✓ Complete</div>
+      </div>
+      <div class="tracker-stage">
+        <div class="stage-dot active" style="color:white;">🧵</div>
+        <div class="stage-label">Fabric</div>
+        <div class="stage-status">● In Progress</div>
+      </div>
+      <div class="tracker-stage">
+        <div class="stage-dot pending">✂️</div>
+        <div class="stage-label">Stitching</div>
+        <div class="stage-status">— Pending</div>
+      </div>
+      <div class="tracker-stage">
+        <div class="stage-dot pending">🔍</div>
+        <div class="stage-label">Quality</div>
+        <div class="stage-status">— Pending</div>
+      </div>
+      <div class="tracker-stage">
+        <div class="stage-dot pending">📦</div>
+        <div class="stage-label">Completion</div>
+        <div class="stage-status">— Pending</div>
+      </div>
+    </div>
+    <div style="background:var(--warm-white);border-radius:16px;padding:1.75rem;margin-top:2rem;border:1px solid var(--border);">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;">
+        <div>
+          <div class="section-label" style="margin-bottom:0.5rem;">Current Stage</div>
+          <div style="font-size:1.2rem;font-weight:700;color:var(--indigo);">Fabric Weaving</div>
+          <div style="font-size:0.83rem;color:var(--text-muted);">Ramesh Kumar, Varanasi</div>
+        </div>
+        <div>
+          <div class="section-label" style="margin-bottom:0.5rem;">Payment Status</div>
+          <div style="font-size:1.2rem;font-weight:700;color:var(--saffron);">₹8,400 — 20% Released</div>
+          <div style="font-size:0.83rem;color:var(--text-muted);">On fabric milestone completion</div>
+        </div>
+        <div>
+          <div class="section-label" style="margin-bottom:0.5rem;">Estimated Completion</div>
+          <div style="font-size:1.2rem;font-weight:700;color:var(--jade);">Aug 28, 2025</div>
+          <div style="font-size:0.83rem;color:var(--text-muted);">On track · 2 days ahead</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATCHING ENGINE -->
+<section class="matching-section" id="matching">
+  <div class="section-inner">
+    <div class="section-label">Stakeholder Matching Engine</div>
+    <h2 class="section-title">Right artisan.<br>Right project.</h2>
+    <p class="section-desc">Our algorithm matches you with verified craftspeople based on skills, location, capacity, and past ratings — automatically.</p>
+    <div style="background:var(--cream);border-radius:16px;padding:1.5rem;margin-top:2rem;border:1px solid var(--border);display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <div style="flex:1;min-width:200px;">
+        <div style="font-size:0.78rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;">Project Requirements</div>
+        <div style="font-size:0.92rem;font-weight:600;color:var(--text-dark);">Banarasi Silk Weaving · 120m · Varanasi preferred</div>
+      </div>
+      <button class="btn-primary" style="white-space:nowrap;">🔍 Find Matches</button>
+    </div>
+    <div class="match-cards reveal">
+      <div class="match-card top">
+        <div class="match-tag" style="background:var(--saffron);color:white;">Best Match 98%</div>
+        <div class="match-avatar" style="background:#FDF0E6;">👨‍🎨</div>
+        <div class="match-name">Ramesh Kumar</div>
+        <div class="match-loc">📍 Varanasi, UP · 4.9★ · 18 projects</div>
+        <div class="match-skills">
+          <span class="skill-chip">Banarasi Silk</span>
+          <span class="skill-chip">Zari Work</span>
+          <span class="skill-chip">Handloom</span>
+        </div>
+        <div class="match-score">
+          <span style="font-size:0.7rem;color:var(--text-muted);">Match</span>
+          <div class="score-bar"><div class="score-fill" style="width:98%;"></div></div>
+          <span>98%</span>
+        </div>
+        <div style="margin-top:8px;font-size:0.73rem;color:var(--jade);font-weight:500;">✓ Available now · KYC Verified</div>
+      </div>
+      <div class="match-card">
+        <div class="match-tag" style="background:var(--indigo);color:white;">Strong 89%</div>
+        <div class="match-avatar" style="background:#E8EEFB;">👩‍🦱</div>
+        <div class="match-name">Sunita Devi</div>
+        <div class="match-loc">📍 Mirzapur, UP · 4.7★ · 12 projects</div>
+        <div class="match-skills">
+          <span class="skill-chip">Handloom</span>
+          <span class="skill-chip">Cotton Silk</span>
+        </div>
+        <div class="match-score">
+          <span style="font-size:0.7rem;color:var(--text-muted);">Match</span>
+          <div class="score-bar"><div class="score-fill" style="width:89%;"></div></div>
+          <span>89%</span>
+        </div>
+        <div style="margin-top:8px;font-size:0.73rem;color:var(--jade);font-weight:500;">✓ Available in 5 days · KYC Verified</div>
+      </div>
+      <div class="match-card">
+        <div class="match-avatar" style="background:#E1F5EE;">👨‍🏭</div>
+        <div class="match-name">Mehtab Ansari Collective</div>
+        <div class="match-loc">📍 Varanasi, UP · 4.5★ · 31 projects</div>
+        <div class="match-skills">
+          <span class="skill-chip">Silk</span>
+          <span class="skill-chip">Brocade</span>
+          <span class="skill-chip">Power Loom</span>
+        </div>
+        <div class="match-score">
+          <span style="font-size:0.7rem;color:var(--text-muted);">Match</span>
+          <div class="score-bar"><div class="score-fill" style="width:74%;"></div></div>
+          <span>74%</span>
+        </div>
+        <div style="margin-top:8px;font-size:0.73rem;color:var(--text-muted);font-weight:500;">⏳ Available in 2 weeks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT / ESCROW -->
+<section class="payment-section" id="payments">
+  <div class="section-inner">
+    <div class="section-label">Escrow Payment System</div>
+    <h2 class="section-title">Funds locked before<br>work begins. Always.</h2>
+    <p class="section-desc">Powered by Razorpay's RBI-regulated escrow. Every stakeholder sees what's locked, what's pending, and what's been released — in real time.</p>
+    <div style="background:var(--warm-white);border-radius:20px;padding:2.5rem;margin-top:3rem;border:1px solid var(--border);box-shadow:var(--shadow-card);" class="reveal">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:2rem;">
+        <div style="padding:1.25rem;border-right:1px solid var(--border);">
+          <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">20% — Fabric Stage</div>
+          <div style="font-size:1.4rem;font-weight:700;color:var(--saffron);">₹8,400</div>
+          <div style="font-size:0.75rem;color:var(--jade);margin-top:4px;font-weight:600;">✓ Released to Artisan</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);">Apr 12, 2025 · 14:32 IST</div>
+        </div>
+        <div style="padding:1.25rem;border-right:1px solid var(--border);background:var(--saffron-light);">
+          <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">30% — Quality Approval</div>
+          <div style="font-size:1.4rem;font-weight:700;color:var(--indigo);">₹12,600</div>
+          <div style="font-size:0.75rem;color:var(--saffron-dark);margin-top:4px;font-weight:600;">⏳ Pending Sign-off</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);">Awaiting QualCheck Labs</div>
+        </div>
+        <div style="padding:1.25rem;">
+          <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">50% — Final Handover</div>
+          <div style="font-size:1.4rem;font-weight:700;color:var(--text-muted);">₹21,000</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;font-weight:600;">🔒 Locked</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);">Releases on delivery</div>
+        </div>
+      </div>
+      <div style="background:var(--indigo);border-radius:14px;padding:1.5rem;color:white;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <div style="font-size:0.8rem;color:rgba(255,255,255,0.6);margin-bottom:4px;">Total Project Value in Escrow</div>
+          <div style="font-size:2rem;font-weight:700;color:white;">₹42,000</div>
+          <div style="font-size:0.78rem;color:rgba(255,255,255,0.5);">Razorpay · RBI Regulated · KYC Verified</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+          <div style="font-size:0.78rem;color:rgba(255,255,255,0.6);">Platform Fee (10–20%)</div>
+          <div style="font-size:1.2rem;font-weight:600;color:#FFBB80;">₹4,200 — ₹8,400</div>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);">Auto-deducted on successful completion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIAL LIBRARY -->
+<section id="material-library" style="background:var(--cream);">
+  <div class="section-inner">
+    <div class="section-label">Material Library</div>
+    <h2 class="section-title">Searchable database<br>of yarns & fabrics.</h2>
+    <p class="section-desc">Browse verified raw materials from suppliers across India. Filter by fibre, region, GSM, and availability.</p>
+    <div class="material-search" style="margin-top:2rem;">
+      <input class="search-input" type="text" placeholder="Search fabrics, yarns, fibres…" id="material-search-input" oninput="filterMaterials()">
+      <button class="filter-chip active" onclick="setFilter('all',this)">All</button>
+      <button class="filter-chip" onclick="setFilter('silk',this)">Silk</button>
+      <button class="filter-chip" onclick="setFilter('cotton',this)">Cotton</button>
+      <button class="filter-chip" onclick="setFilter('wool',this)">Wool</button>
+      <button class="filter-chip" onclick="setFilter('blended',this)">Blended</button>
+    </div>
+    <div class="materials-grid reveal" id="materials-grid">
+      <div class="material-card" data-type="silk">
+        <div class="material-swatch" style="background:linear-gradient(135deg,#FFE4B5,#DEB887);">🧶</div>
+        <div class="material-info">
+          <div class="material-name">Banarasi Silk</div>
+          <div class="material-origin">📍 Varanasi, UP · GI Tagged</div>
+          <div class="material-price">₹850–1,200/m</div>
+        </div>
+      </div>
+      <div class="material-card" data-type="cotton">
+        <div class="material-swatch" style="background:linear-gradient(135deg,#F0FFF0,#90EE90);">🌿</div>
+        <div class="material-info">
+          <div class="material-name">Organic Cotton</div>
+          <div class="material-origin">📍 Vidarbha, Maharashtra</div>
+          <div class="material-price">₹180–240/m</div>
+        </div>
+      </div>
+      <div class="material-card" data-type="silk">
+        <div class="material-swatch" style="background:linear-gradient(135deg,#E6E6FA,#9370DB);">🪡</div>
+        <div class="material-info">
+          <div class="material-name">Kanjivaram Silk</div>
+          <div class="material-origin">📍 Kanchipuram, TN · GI Tagged</div>
+          <div class="material-price">₹1,100–2,400/m</div>
+        </div>
+      </div>
+      <div class="material-card" data-type="wool">
+        <div class="material-swatch" style="background:linear-gradient(135deg,#FFF8DC,#F4A460);">🐑</div>
+        <div class="material-info">
+          <div class="material-name">Pashmina Wool</div>
+          <div class="material-origin">📍 Srinagar, J&K · GI Tagged</div>
+          <div class="material-price">₹2,200–4,800/m</div>
+        </div>
+      </div>
+      <div class="material-card" data-type="cotton">
+        <div class="material-swatch" style="background:linear-gradient(135deg,#FFDAB9,#FF8C00);">🌸</div>
+        <div class="material-info">
+          <div class="material-name">Chanderi Cotton</div>
+          <div class="material-origin">📍 Chanderi, MP · GI Tagged</div>
+          <div class="material-price">₹320–560/m</div>
+        </div>
+      </div>
+      <div class="material-card" data-type="blended">
+        <div class="material-swatch" style="background:linear-gradient(135deg,#E0FFFF,#4682B4);">💠</div>
+        <div class="material-info">
+          <div class="material-name">Silk-Cotton Blend</div>
+          <div class="material-origin">📍 Pochampally, Telangana</div>
+          <div class="material-price">₹480–720/m</div>
+        </div>
+      </div>
+      <div class="material-card" data-type="silk">
+        <div class="material-swatch" style="background:linear-gradient(135deg,#FFE4E1,#DC143C);">🔴</div>
+        <div class="material-info">
+          <div class="material-name">Muga Silk</div>
+          <div class="material-origin">📍 Assam · GI Tagged</div>
+          <div class="material-price">₹1,400–2,100/m</div>
+        </div>
+      </div>
+      <div class="material-card" data-type="cotton">
+        <div class="material-swatch" style="background:linear-gradient(135deg,#F5F5DC,#8FBC8F);">🌾</div>
+        <div class="material-info">
+          <div class="material-name">Khadi Cotton</div>
+          <div class="material-origin">📍 Pan India · KVIC Certified</div>
+          <div class="material-price">₹120–180/m</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOVERNANCE -->
+<section class="governance-section" id="governance">
+  <div class="section-inner">
+    <div class="section-label" style="color:rgba(255,255,255,0.4);">Trust & Governance</div>
+    <h2 class="section-title" style="color:white;">Built on accountability.<br>Backed by policy.</h2>
+    <p class="section-desc" style="color:rgba(255,255,255,0.6);">WeaveCollab operates under Startup India/DPIIT framework with formal governance structures protecting every stakeholder.</p>
+    <div class="gov-grid reveal">
+      <div class="gov-card">
+        <div class="gov-icon">🏛️</div>
+        <h3>Artisan Advisory Council</h3>
+        <p>Formal oversight into all financial policy changes. Any fee revision requires 90 days notice and council ratification by elected artisan representatives.</p>
+        <div class="gov-badge">90-Day Fee Change Policy</div>
+      </div>
+      <div class="gov-card">
+        <div class="gov-icon">⚖️</div>
+        <h3>Dispute Resolution Portal</h3>
+        <p>Independent panel resolves payment disputes within 14 working days. All decisions are logged with full audit trails and KYC-verified identities.</p>
+        <div class="gov-badge">14-Day Resolution SLA</div>
+      </div>
+      <div class="gov-card">
+        <div class="gov-icon">📋</div>
+        <h3>Full Audit Trail</h3>
+        <p>Every transaction, file upload, approval, and milestone is timestamped and linked to KYC-verified identities. Full legal accountability, always.</p>
+        <div class="gov-badge">Immutable Records</div>
+      </div>
+      <div class="gov-card">
+        <div class="gov-icon">🇮🇳</div>
+        <h3>Regulatory Compliance</h3>
+        <p>Registered under Startup India (DPIIT). Razorpay escrow is RBI-regulated. All payments comply with GST and income tax reporting requirements.</p>
+        <div class="gov-badge">DPIIT · RBI · GST Compliant</div>
+      </div>
+      <div class="gov-card">
+        <div class="gov-icon">🪪</div>
+        <h3>KYC & Identity Verification</h3>
+        <p>All artisans, designers, and brands are KYC-verified before onboarding. Aadhaar, GSTIN, and bank account verification mandatory.</p>
+        <div class="gov-badge">Aadhaar + GSTIN Verified</div>
+      </div>
+      <div class="gov-card">
+        <div class="gov-icon">💰</div>
+        <h3>Fair Fee Transparency</h3>
+        <p>Platform execution fee of 10–20% is openly displayed on every project. No hidden charges. Artisans always see their net payout before agreeing.</p>
+        <div class="gov-badge">10–20% Transparent Fee</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTISAN ADVISORY COUNCIL -->
+<section class="council-section" id="council">
+  <div class="section-inner">
+    <div class="section-label">Artisan Advisory Council</div>
+    <h2 class="section-title">Artisans at the<br>governance table.</h2>
+    <p class="section-desc">The Council has formal authority over financial policy changes. No fee changes without artisan sign-off.</p>
+    <div class="council-card reveal">
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--text-dark);margin-bottom:0.75rem;">Current Council Members</h3>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.5rem;">Elected annually by registered artisans. Quorum of 5 required for any financial policy vote.</p>
+        <div class="council-members">
+          <div class="council-member">
+            <div class="member-avatar" style="background:#FDF0E6;">🧑‍🎨</div>
+            <div>
+              <div class="member-name">Ramchandra Prajapati</div>
+              <div class="member-role">Chair · Handloom Weaver · Varanasi</div>
+            </div>
+          </div>
+          <div class="council-member">
+            <div class="member-avatar" style="background:#E1F5EE;">👩‍🦳</div>
+            <div>
+              <div class="member-name">Lakshmi Krishnamurthy</div>
+              <div class="member-role">Secretary · Kanjivaram Artisan · Chennai</div>
+            </div>
+          </div>
+          <div class="council-member">
+            <div class="member-avatar" style="background:#E8EEFB;">👨‍🏭</div>
+            <div>
+              <div class="member-name">Mohammed Yusuf Khan</div>
+              <div class="member-role">Treasurer · Chikankari Master · Lucknow</div>
+            </div>
+          </div>
+          <div class="council-member">
+            <div class="member-avatar" style="background:#EAF3DE;">👩‍🎨</div>
+            <div>
+              <div class="member-name">Anita Meghwal</div>
+              <div class="member-role">Member · Block Print · Barmer, Rajasthan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--text-dark);margin-bottom:0.75rem;">Council Powers</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="background:var(--warm-white);border-radius:10px;padding:12px 16px;border:1px solid var(--border);">
+            <div style="font-size:0.85rem;font-weight:600;color:var(--text-dark);">📜 Fee Change Veto</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">Any fee change requires 90 days notice + council vote</div>
+          </div>
+          <div style="background:var(--warm-white);border-radius:10px;padding:12px 16px;border:1px solid var(--border);">
+            <div style="font-size:0.85rem;font-weight:600;color:var(--text-dark);">🗳️ Policy Participation</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">Council reviews all platform policy changes quarterly</div>
+          </div>
+          <div style="background:var(--warm-white);border-radius:10px;padding:12px 16px;border:1px solid var(--border);">
+            <div style="font-size:0.85rem;font-weight:600;color:var(--text-dark);">⚖️ Dispute Escalation</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">Council can escalate disputes to legal panel within 48hrs</div>
+          </div>
+          <div style="background:var(--warm-white);border-radius:10px;padding:12px 16px;border:1px solid var(--border);">
+            <div style="font-size:0.85rem;font-weight:600;color:var(--text-dark);">📊 Financial Oversight</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">Quarterly access to platform P&L and escrow reports</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISPUTE RESOLUTION -->
+<section class="dispute-section" id="disputes">
+  <div class="section-inner">
+    <div class="section-label">Dispute Resolution Portal</div>
+    <h2 class="section-title">Fair resolution.<br>Within 14 days.</h2>
+    <p class="section-desc">An independent panel reviews all payment disputes. No favouritism, full audit trail, legal accountability.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;background:var(--warm-white);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:2.5rem;" class="reveal">
+      <div style="padding:1.5rem;border-right:1px solid var(--border);">
+        <div class="step-num">1</div>
+        <h4 style="font-size:0.88rem;font-weight:600;color:var(--text-dark);margin-bottom:0.4rem;">File Dispute</h4>
+        <p style="font-size:0.78rem;color:var(--text-muted);">Submit via portal with evidence, timestamps & KYC ID</p>
+      </div>
+      <div style="padding:1.5rem;border-right:1px solid var(--border);">
+        <div class="step-num" style="background:var(--indigo);">2</div>
+        <h4 style="font-size:0.88rem;font-weight:600;color:var(--text-dark);margin-bottom:0.4rem;">Panel Review</h4>
+        <p style="font-size:0.78rem;color:var(--text-muted);">Independent 3-member panel reviews within 5 working days</p>
+      </div>
+      <div style="padding:1.5rem;border-right:1px solid var(--border);">
+        <div class="step-num" style="background:var(--jade);">3</div>
+        <h4 style="font-size:0.88rem;font-weight:600;color:var(--text-dark);margin-bottom:0.4rem;">Mediation</h4>
+        <p style="font-size:0.78rem;color:var(--text-muted);">Parties invited to present additional evidence. Mediation call held.</p>
+      </div>
+      <div style="padding:1.5rem;border-right:1px solid var(--border);">
+        <div class="step-num" style="background:#854F0B;">4</div>
+        <h4 style="font-size:0.88rem;font-weight:600;color:var(--text-dark);margin-bottom:0.4rem;">Decision</h4>
+        <p style="font-size:0.78rem;color:var(--text-muted);">Binding decision issued. Escrow released accordingly.</p>
+      </div>
+      <div style="padding:1.5rem;">
+        <div class="step-num" style="background:var(--saffron);">5</div>
+        <h4 style="font-size:0.88rem;font-weight:600;color:var(--text-dark);margin-bottom:0.4rem;">Resolution</h4>
+        <p style="font-size:0.78rem;color:var(--text-muted);">Total timeline: 14 working days. Appeals: Council Escalation.</p>
+      </div>
+    </div>
+    <div style="background:var(--saffron-light);border:1.5px solid rgba(232,117,26,0.3);border-radius:14px;padding:1.25rem;margin-top:1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <div style="font-size:1.5rem;">📋</div>
+      <div style="flex:1;">
+        <div style="font-size:0.88rem;font-weight:600;color:var(--saffron-dark);">Open a Dispute Case</div>
+        <div style="font-size:0.78rem;color:var(--text-mid);">All disputes receive a case number within 2 hours of submission</div>
+      </div>
+      <button class="btn-primary" onclick="openModal('dispute')">File a Dispute</button>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIT TRAIL -->
+<section class="audit-section" id="audit">
+  <div class="section-inner">
+    <div class="section-label">Immutable Audit Trail</div>
+    <h2 class="section-title">Every action.<br>Timestamped & verified.</h2>
+    <p class="section-desc">Every transaction, approval, upload, and sign-off is logged with KYC-verified identities. Full legal accountability for all parties.</p>
+    <div class="audit-log reveal">
+      <div class="audit-header">
+        <span>Audit Log — Project #WC-2025-0847 (Banarasi Silk SS25)</span>
+        <div class="audit-live"><div class="live-dot"></div> Live</div>
+      </div>
+      <div class="audit-entries" id="audit-entries">
+        <div class="audit-entry">
+          <div class="audit-time">2025-04-27 14:32:18</div>
+          <div class="audit-icon">💰</div>
+          <div class="audit-text">
+            <div class="audit-action">Payment Released — ₹8,400 (20% Fabric Milestone)</div>
+            <div class="audit-detail">Recipient: Ramesh Kumar (KYC: AHR∙∙∙∙1234) · Verified by: QualCheck Labs</div>
+            <div class="audit-hash">TX: rzp_live_8k4a2m1p9x · Escrow Balance: ₹33,600</div>
+          </div>
+        </div>
+        <div class="audit-entry">
+          <div class="audit-time">2025-04-27 11:15:04</div>
+          <div class="audit-icon">✅</div>
+          <div class="audit-text">
+            <div class="audit-action">Stage Gate Approved — Fabric Milestone (Stage 3/6)</div>
+            <div class="audit-detail">Approved by: QualCheck Labs (KYC: GJR∙∙∙∙5678) · Checklist: 8/8 passed</div>
+            <div class="audit-hash">SIG: qc_sig_a1b2c3d4e5 · Timestamp locked</div>
+          </div>
+        </div>
+        <div class="audit-entry">
+          <div class="audit-time">2025-04-26 09:22:41</div>
+          <div class="audit-icon">📄</div>
+          <div class="audit-text">
+            <div class="audit-action">Design Brief Uploaded — Banarasi_SS25_v3.pdf (4.2MB)</div>
+            <div class="audit-detail">Uploaded by: Priya Sharma (KYC: DLH∙∙∙∙9012) · Shared with 4 stakeholders</div>
+            <div class="audit-hash">SHA256: a3f7e2c1∙∙∙∙ · Version controlled</div>
+          </div>
+        </div>
+        <div class="audit-entry">
+          <div class="audit-time">2025-04-25 16:08:33</div>
+          <div class="audit-icon">🔒</div>
+          <div class="audit-text">
+            <div class="audit-action">Escrow Funded — ₹42,000 locked (Razorpay)</div>
+            <div class="audit-detail">Funded by: FabricHaus Brand (KYC: MUM∙∙∙∙3456) · RBI Reg. No: NBFC-2024-0091</div>
+            <div class="audit-hash">TX: rzp_escrow_42k_2025∙∙∙ · Interest accrues to artisan</div>
+          </div>
+        </div>
+        <div class="audit-entry">
+          <div class="audit-time">2025-04-24 10:45:00</div>
+          <div class="audit-icon">🤝</div>
+          <div class="audit-text">
+            <div class="audit-action">Project Created & Stakeholders Matched</div>
+            <div class="audit-detail">Designer: Priya Sharma · Artisan: Ramesh Kumar (98% match) · QP: QualCheck Labs</div>
+            <div class="audit-hash">PRJ: WC-2025-0847 · All parties KYC verified</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="display:inline-flex;margin-bottom:1rem;">
+          <div class="logo-mark"><svg viewBox="0 0 20 20" fill="none"><path d="M2 10C2 10 5 4 10 4C15 4 18 10 18 10C18 10 15 16 10 16C5 16 2 10 2 10Z" stroke="white" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" fill="white"/></svg></div>
+          WeaveCollab
+        </a>
+        <p class="footer-desc">A digital collaborative production ecosystem for India's textile value chain. Eliminating middlemen. Ensuring fair, transparent payments.</p>
+        <div class="footer-compliance">
+          <span class="comp-badge">🇮🇳 Startup India</span>
+          <span class="comp-badge">DPIIT Registered</span>
+          <span class="comp-badge">RBI Escrow</span>
+          <span class="comp-badge">GST Compliant</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#project-hub">Project Hub</a></li>
+          <li><a href="#material-library">Material Library</a></li>
+          <li><a href="#tracker">Production Tracker</a></li>
+          <li><a href="#matching">Artisan Matching</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="#payments">Escrow Payments</a></li>
+          <li><a href="#governance">Governance</a></li>
+          <li><a href="#council">Artisan Council</a></li>
+          <li><a href="#disputes">Dispute Portal</a></li>
+          <li><a href="#audit">Audit Trail</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press Kit</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 WeaveCollab. All rights reserved. Made in India 🇮🇳</span>
+      <span>Contact: hello@weavecollab.in · +91 98765 43210</span>
+    </div>
+  </div>
+</footer>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-overlay" id="modal-signup">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('signup')">✕</button>
+    <h2>Join WeaveCollab</h2>
+    <div style="margin-bottom:1rem;">
+      <div style="font-size:0.8rem;font-weight:600;color:var(--text-mid);margin-bottom:8px;">I am a…</div>
+      <div class="user-type-grid" id="user-type-grid">
+        <div class="user-type-btn selected" onclick="selectType(this)">
+          <span class="icon">🎨</span><span class="label">Designer</span>
+        </div>
+        <div class="user-type-btn" onclick="selectType(this)">
+          <span class="icon">🧵</span><span class="label">Artisan</span>
+        </div>
+        <div class="user-type-btn" onclick="selectType(this)">
+          <span class="icon">🏭</span><span class="label">Producer</span>
+        </div>
+        <div class="user-type-btn" onclick="selectType(this)">
+          <span class="icon">✂️</span><span class="label">Tailor</span>
+        </div>
+        <div class="user-type-btn" onclick="selectType(this)">
+          <span class="icon">✅</span><span class="label">Quality</span>
+        </div>
+        <div class="user-type-btn" onclick="selectType(this)">
+          <span class="icon">🏷️</span><span class="label">Brand</span>
+        </div>
+      </div>
+    </div>
+    <div class="form-row-2">
+      <div class="form-row"><label>First Name</label><input type="text" placeholder="Priya"></div>
+      <div class="form-row"><label>Last Name</label><input type="text" placeholder="Sharma"></div>
+    </div>
+    <div class="form-row"><label>Email / Mobile</label><input type="text" placeholder="priya@example.com or +91 98765 43210"></div>
+    <div class="form-row"><label>City / State</label><input type="text" placeholder="Mumbai, Maharashtra"></div>
+    <div class="form-row"><label>Aadhaar / GSTIN (for KYC)</label><input type="text" placeholder="Will be verified securely"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;padding:0.75rem;font-size:1rem;margin-top:0.5rem;" onclick="closeModal('signup')">
+      Create Account →
+    </button>
+    <div style="text-align:center;margin-top:0.75rem;font-size:0.78rem;color:var(--text-muted);">
+      By signing up, you agree to our Terms & Privacy Policy
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login')">✕</button>
+    <h2>Sign In</h2>
+    <div class="form-row"><label>Email or Mobile</label><input type="text" placeholder="your@email.com or +91..."></div>
+    <div class="form-row"><label>Password</label><input type="password" placeholder="••••••••"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;padding:0.75rem;font-size:1rem;" onclick="closeModal('login')">Sign In →</button>
+    <div style="text-align:center;margin-top:0.75rem;font-size:0.78rem;color:var(--text-muted);">
+      <a href="#" style="color:var(--saffron);">Forgot password?</a> · <a href="#" style="color:var(--saffron);" onclick="closeModal('login');openModal('signup')">Create account</a>
+    </div>
+  </div>
+</div>
+
+<!-- DISPUTE MODAL -->
+<div class="modal-overlay" id="modal-dispute">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('dispute')">✕</button>
+    <h2>File a Dispute</h2>
+    <div class="form-row"><label>Project ID</label><input type="text" placeholder="WC-2025-XXXX"></div>
+    <div class="form-row"><label>Dispute Type</label>
+      <select>
+        <option>Payment Not Released</option>
+        <option>Quality Dispute</option>
+        <option>Milestone Disagreement</option>
+        <option>Material Non-Delivery</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-row"><label>Description</label><input type="text" placeholder="Briefly describe the dispute…"></div>
+    <div class="form-row"><label>Evidence (optional)</label><input type="text" placeholder="Share file link or describe evidence"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;padding:0.75rem;font-size:1rem;" onclick="closeModal('dispute')">Submit Dispute →</button>
+    <div style="text-align:center;margin-top:0.75rem;font-size:0.78rem;color:var(--text-muted);">
+      You'll receive a case number within 2 hours. Resolution: 14 working days.
+    </div>
+  </div>
+</div>
+
+<script>
+  // Language toggle
+  let isHindi = false;
+  function toggleLang() {
+    isHindi = !isHindi;
+    document.getElementById('lang-text').textContent = isHindi ? 'EN' : 'हिंदी';
+    document.getElementById('lang-indicator').textContent = isHindi ? '🇮🇳' : '🇮🇳';
+    if (isHindi) {
+      document.querySelector('.hero h1').innerHTML = 'जहाँ <span style="color:var(--saffron)">कारीगर</span> मिलते हैं<br>ब्रांड्स से। निष्पक्षतापूर्वक।';
+      document.querySelector('.hero-tagline').textContent = '"मिलकर बनाओ। सहयोग करो। बेहतर बनाओ।"';
+    } else {
+      document.querySelector('.hero h1').innerHTML = 'Where <span>Artisans</span> Meet<br>Brands. Fairly.';
+      document.querySelector('.hero-tagline').textContent = '"Co-create. Collaborate. Create Better."';
+    }
+  }
+
+  // Dashboard switch
+  function switchDash(id, btn) {
+    document.querySelectorAll('.dashboard-preview').forEach(d => d.classList.remove('active'));
+    document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('dash-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Modals
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) { m.classList.remove('open'); document.body.style.overflow = ''; }});
+  });
+
+  // User type select
+  function selectType(btn) {
+    document.querySelectorAll('.user-type-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  // Voice notification
+  function playVoice() {
+    if ('speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance('आठ हज़ार चार सौ रुपये आपके खाते में जमा हो गया।');
+      u.lang = 'hi-IN'; u.rate = 0.85; u.pitch = 1;
+      speechSynthesis.speak(u);
+    }
+  }
+
+  // Material filter
+  let activeFilter = 'all';
+  function setFilter(type, btn) {
+    activeFilter = type;
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    filterMaterials();
+  }
+  function filterMaterials() {
+    const q = document.getElementById('material-search-input').value.toLowerCase();
+    document.querySelectorAll('.material-card').forEach(card => {
+      const nameMatch = card.querySelector('.material-name').textContent.toLowerCase().includes(q) ||
+                        card.querySelector('.material-origin').textContent.toLowerCase().includes(q);
+      const typeMatch = activeFilter === 'all' || card.dataset.type === activeFilter;
+      card.style.display = (nameMatch && typeMatch) ? '' : 'none';
+    });
+  }
+
+  // Scroll reveal
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  // Animate escrow fill
+  setTimeout(() => {
+    const f = document.getElementById('escrow-fill-hero');
+    if (f) f.style.width = '20%';
+  }, 800);
+
+  // Live audit entries
+  const newEntries = [
+    {time:'2025-04-27 14:38:51', icon:'🧵', action:'Weaving Progress Updated — 62% complete', detail:'By: Ramesh Kumar · Photo evidence uploaded (3 files)', hash:'UPD: wc_prog_0847_weave · GPS: 25.3176° N, 82.9739° E'},
+    {time:'2025-04-27 14:41:12', icon:'📱', action:'Voice Notification Sent — Artisan payment alert', detail:'To: Ramesh Kumar (+91 98∙∙∙∙∙5234) · Language: Hindi', hash:'MSG: sms_0847_pay_conf · Delivered ✓'}
+  ];
+  let entryIdx = 0;
+  setInterval(() => {
+    if (entryIdx >= newEntries.length) return;
+    const e = newEntries[entryIdx++];
+    const container = document.getElementById('audit-entries');
+    const div = document.createElement('div');
+    div.className = 'audit-entry';
+    div.style.background = 'rgba(232,117,26,0.04)';
+    div.innerHTML = `<div class="audit-time">${e.time}</div><div class="audit-icon">${e.icon}</div><div class="audit-text"><div class="audit-action">${e.action}</div><div class="audit-detail">${e.detail}</div><div class="audit-hash">${e.hash}</div></div>`;
+    container.insertBefore(div, container.firstChild);
+    setTimeout(() => div.style.background = '', 2000);
+  }, 5000);
+</script>
+</body>
+</html>
